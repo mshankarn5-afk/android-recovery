@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>Android Unlock & Recovery — Free</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#131f33;--panel2:#1a2a43;--text:#edf4ff;--muted:#a8b8cf;--blue:#58a6ff;--green:#42d392;--line:#2a3c57}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#172c4a 0,#0b1220 55%);color:var(--text);font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:auto;padding:24px 16px 48px}.hero{text-align:center;padding:24px 8px 18px}.logo{width:64px;height:64px;border-radius:20px;margin:auto auto 12px;background:linear-gradient(135deg,#2586ff,#5b65ff);display:grid;place-items:center;font-size:30px;box-shadow:0 12px 35px #1768d955}
+h1{font-size:clamp(26px,6vw,38px);line-height:1.1;margin:8px 0}.sub{color:var(--muted);margin:8px auto;max-width:540px}.pill{display:inline-block;border:1px solid #286a53;color:#7ce4b4;background:#12372e;padding:4px 11px;border-radius:999px;font-size:12px;font-weight:700;letter-spacing:.08em}
+.card{background:linear-gradient(180deg,#16243a,#111c2e);border:1px solid var(--line);border-radius:18px;padding:18px;margin:14px 0;box-shadow:0 10px 30px #0002}
+h2{font-size:19px;margin:0 0 8px}p{margin:7px 0;color:var(--muted)}label{display:block;font-weight:650;margin:12px 0 6px}
+select,button{width:100%;border-radius:12px;padding:13px 14px;font:inherit}select{background:#0c1728;color:var(--text);border:1px solid #3b506e}
+button{border:0;background:linear-gradient(90deg,#2586ff,#536dff);color:white;font-weight:750;cursor:pointer;margin-top:10px}
+button.secondary{background:#203653;border:1px solid #3a5578}button:active{transform:scale(.99)}
+.status{padding:12px;border-radius:12px;background:#0c1728;border:1px solid var(--line);margin-top:12px;color:var(--muted)}
+.notice{border-left:4px solid #e8b34d;background:#332b1b;padding:12px 14px;border-radius:10px;color:#f6e3b8;margin-top:12px}
+ul{padding-left:21px;color:var(--muted)}li{margin:7px 0}.steps{counter-reset:step;list-style:none;padding:0}.steps li{counter-increment:step;display:flex;gap:12px}.steps li:before{content:counter(step);flex:0 0 27px;height:27px;border-radius:50%;display:grid;place-items:center;background:#203e68;color:#9dccff;font-weight:800}
+a{color:#8fc4ff;font-weight:650}.small{font-size:13px}.footer{text-align:center;color:#8093ad;font-size:12px;margin-top:22px}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+ <div class="logo">📱</div>
+ <span class="pill">FREE ANDROID SUPPORT</span>
+ <h1>ANDROID UNLOCK<br>&amp; RECOVERY</h1>
+ <p class="sub">Android फोन के लॉक और Google अकाउंट से जुड़ी समस्याओं के लिए सुरक्षित रिकवरी गाइड। iPhone शामिल नहीं है।</p>
+</header>
+
+<section class="card">
+ <h2>1. अपना मोबाइल चुनें</h2>
+ <label for="brand">मोबाइल ब्रांड</label>
+ <select id="brand">
+  <option>Samsung</option><option>Redmi / Xiaomi / POCO</option><option>Vivo</option><option>OPPO</option><option>Realme</option><option>Motorola</option><option>OnePlus</option><option>अन्य Android</option>
+ </select>
+ <label for="problem">क्या समस्या है?</label>
+ <select id="problem">
+  <option value="frp">Google FRP / पहले वाला Google अकाउंट माँग रहा है</option>
+  <option value="account">Google अकाउंट या पासवर्ड भूल गया/गई</option>
+  <option value="screen">स्क्रीन लॉक / PIN भूल गया/गई</option>
+  <option value="usb">USB से फोन कनेक्ट नहीं हो रहा</option>
+ </select>
+ <button id="showGuide">रिकवरी गाइड दिखाएँ</button>
+ <div id="guide" class="status" aria-live="polite">ब्रांड और समस्या चुनकर बटन दबाएँ।</div>
+</section>
+
+<section class="card">
+ <h2>2. USB कनेक्शन</h2>
+ <p>यह पेज Android मोबाइल के Chrome में चलता है। Android-to-Android USB से दूसरे फोन का लॉक खोलने या FRP हटाने की सुविधा Chrome वेबसाइट को नहीं मिलती।</p>
+ <button class="secondary" id="usbInfo">USB कनेक्शन की जानकारी</button>
+ <div id="usbStatus" class="status" aria-live="polite">अभी कोई USB डिवाइस इस वेबसाइट से कनेक्ट नहीं है।</div>
+</section>
+
+<section class="card">
+ <h2>3. Google FRP की आधिकारिक रिकवरी</h2>
+ <ol class="steps">
+  <li><span>फोन पर पहले से सिंक किए गए Google अकाउंट की जानकारी पता करें।</span></li>
+  <li><span>अकाउंट या पासवर्ड याद नहीं है तो Google की आधिकारिक अकाउंट रिकवरी खोलें।</span></li>
+  <li><span>रिकवरी के बाद फोन के सेटअप में उसी Google अकाउंट से साइन इन करें।</span></li>
+  <li><span>अकाउंट तक पहुँच नहीं है तो खरीद का प्रमाण लेकर फोन निर्माता के अधिकृत सहायता केंद्र से संपर्क करें।</span></li>
+ </ol>
+ <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">Google Account Recovery खोलें ↗</a>
+ <div class="notice">यह वेबसाइट FRP को बायपास नहीं करती। किसी अनजान व्यक्ति को OTP, पासवर्ड या Google अकाउंट की जानकारी न दें।</div>
+</section>
+
+<section class="card">
+ <h2>4. स्क्रीन लॉक भूल गए?</h2>
+ <p>अपने फोन के निर्माता की आधिकारिक सहायता सेवा से संपर्क करें। वे स्वामित्व की पुष्टि के बाद उपलब्ध रिकवरी विकल्प बताएँगे। कुछ रिकवरी तरीकों में फोन का डेटा मिट सकता है।</p>
+ <p class="small">यह वेबसाइट किसी फोन का डेटा नहीं पढ़ती, पासवर्ड नहीं निकालती और कोई अनधिकृत बदलाव नहीं करती।</p>
+</section>
+
+<div class="footer">ANDROID ONLY · FREE GUIDE · इस पेज को इस्तेमाल करने के लिए कोई अकाउंट नहीं चाहिए</div>
+</main>
+<script>
+const guide=document.getElementById('guide');
+document.getElementById('showGuide').addEventListener('click',()=>{
+ const brand=document.getElementById('brand').value;
+ const problem=document.getElementById('problem').value;
+ const common=' चुना गया ब्रांड: <b>'+brand+'</b>। ';
+ const content={
+ frp:'FRP के लिए फोन में पहले से इस्तेमाल किया गया Google अकाउंट चाहिए। <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">Google अकाउंट रिकवरी खोलें</a>।',
+ account:'Google अकाउंट या पासवर्ड रिकवर करने के लिए <a href="https://accounts.google.com/signin/recovery" target="_blank" rel="noopener">Google Account Recovery</a> खोलें।',
+ screen:'निर्माता की अधिकृत सहायता सेवा से संपर्क करें। पहचान/स्वामित्व का प्रमाण माँगा जा सकता है और कुछ विकल्पों में डेटा मिट सकता है।',
+ usb:'अच्छी गुणवत्ता वाली डेटा केबल और OTG-संगत एडाप्टर इस्तेमाल करें। फोन अनलॉक करके USB अनुमति दें। यह पेज फोन का लॉक या FRP नहीं बदल सकता।'
+ };
+ guide.innerHTML=common+content[problem];
+});
+document.getElementById('usbInfo').addEventListener('click',()=>{
+ document.getElementById('usbStatus').textContent='USB से फोन-टू-फोन FRP हटाना Chrome वेबसाइट द्वारा समर्थित नहीं है। इस पेज में कोई डिवाइस एक्सेस या अनलॉक कमांड नहीं चलती।';
+});
+</script>
+</body>
+</html>
